@@ -20,6 +20,9 @@ body {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -49,6 +52,21 @@ h2 { font-size: 1.15rem; margin: 0 0 12px; }
 .button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
 .button.danger { background: var(--danger); }
 .link { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+
+.new-post-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(31, 35, 40, 0.2);
+}
+
+@media (max-width: 480px) {
+  .new-post-button {
+    right: 16px;
+    bottom: 16px;
+  }
+}
 
 .meta { color: var(--muted); font-size: 0.8rem; display: flex; gap: 12px; }
 .empty { color: var(--muted); list-style: none; }
@@ -81,3 +99,20 @@ input[type="text"], textarea {
   background: #fff;
 }
 .comment-form .button { justify-self: start; }
+
+[hidden] { display: none !important; }
+
+.post-comments { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.comment-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.inline-comments { margin-top: 10px; }
+.inline-comment-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.inline-comment { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+.inline-comment p { margin: 0 0 4px; white-space: pre-wrap; }
+.comment-add { font-size: 0.85rem; }

@@ -13,15 +13,27 @@
 
 <ul class="post-list">
   <% posts.forEach(function (post) { %>
-    <li class="post-card">
+    <li class="post-card" data-post-id="<%= post.id %>" data-comment-count="<%= post.commentCount %>">
       <a href="/posts/<%= post.id %>" class="post-card-title"><%= post.title %></a>
       <p class="post-card-body"><%= post.body.length > 60 ? post.body.slice(0, 60) + '…' : post.body %></p>
       <div class="meta">
         <span><%= new Date(post.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></span>
-        <span>💬 <%= post.commentCount %></span>
+      </div>
+      <div class="post-comments">
+        <button type="button" class="comment-toggle" aria-expanded="false" aria-controls="comments-<%= post.id %>">
+          コメントを表示（<%= post.commentCount %>件）
+        </button>
+        <div id="comments-<%= post.id %>" class="inline-comments" hidden>
+          <ul class="inline-comment-list">
+            <li class="empty">読み込み中…</li>
+          </ul>
+          <a href="/posts/<%= post.id %>" class="button comment-add">コメントを追加</a>
+        </div>
       </div>
     </li>
   <% }) %>
 </ul>
+
+<script src="/js/post-list-comments.js"></script>
 
 <%- include('../partials/footer') %>

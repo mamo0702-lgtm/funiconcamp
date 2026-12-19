@@ -1,4 +1,12 @@
   </main>
   <footer class="site-footer">webapp-basics-workshop</footer>
+  <script>
+    document.getElementById('site-title').addEventListener('click', function (event) {
+      if (window.location.pathname.replace(/\/$/, '') === '/posts') {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  </script>
 </body>
 </html>
