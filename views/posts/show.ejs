@@ -1,0 +1,38 @@
+<%#
+  View: 投稿の詳細
+  投稿本文はサーバーでHTMLに埋め込んで返します。
+  コメント欄は空の状態で返し、ブラウザ側のJS（/js/comments.js）が
+  API からコメントを取ってきて中身を埋めます。
+%>
+<%- include('../partials/header') %>
+
+<article class="post">
+  <h1><%= post.title %></h1>
+  <div class="meta"><%= new Date(post.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></div>
+  <p class="post-body"><%= post.body %></p>
+
+  <div class="actions">
+    <a href="/posts/<%= post.id %>/edit" class="button secondary">編集</a>
+    <form action="/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('削除しますか？')">
+      <button type="submit" class="button danger">削除</button>
+    </form>
+    <a href="/posts" class="link">← 一覧へ戻る</a>
+  </div>
+</article>
+
+<section class="comments" id="comments" data-post-id="<%= post.id %>">
+  <h2>コメント</h2>
+  <ul id="comment-list" class="comment-list">
+    <li class="empty">読み込み中…</li>
+  </ul>
+
+  <form id="comment-form" class="comment-form">
+    <textarea name="body" rows="3" placeholder="コメントを書く"></textarea>
+    <p id="comment-error" class="error" hidden></p>
+    <button type="submit" class="button">コメントする</button>
+  </form>
+</section>
+
+<script src="/js/comments.js"></script>
+
+<%- include('../partials/footer') %>

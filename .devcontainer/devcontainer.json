@@ -1,0 +1,45 @@
+{
+  "name": "webapp-basics-workshop",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  // 初回作成時だけ実行：ライブラリのインストール → DBにテーブルとサンプルデータを作る
+  "postCreateCommand": "npm install && npm run db:setup",
+
+  // アプリのポート。起動するとブラウザで開くか聞かれます
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "掲示板アプリ",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "DigitalBrainstem.javascript-ejs-support"
+      ],
+      "settings": {
+        // 左の「SQLTools」アイコンから、すぐにDBの中身を見られるようにする設定
+        "sqltools.connections": [
+          {
+            "name": "board (PostgreSQL)",
+            "driver": "PostgreSQL",
+            "server": "db",
+            "port": 5432,
+            "database": "board",
+            "username": "app",
+            "password": "app",
+            "previewLimit": 50
+          }
+        ]
+      }
+    }
+  }
+}

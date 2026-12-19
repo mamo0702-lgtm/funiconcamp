@@ -1,0 +1,31 @@
+<%#
+  View: 新規作成・編集フォーム（共通）
+  isEdit が true なら編集、false なら新規作成として表示します。
+  フォームを送信すると、ページごとサーバーに送られ、結果のページに切り替わります。
+%>
+<%- include('../partials/header') %>
+
+<h1><%= isEdit ? '投稿を編集' : '新しく投稿' %></h1>
+
+<% if (errors.length) { %>
+  <ul class="error-list">
+    <% errors.forEach(function (e) { %><li><%= e %></li><% }) %>
+  </ul>
+<% } %>
+
+<form action="<%= isEdit ? '/posts/' + post.id + '/update' : '/posts' %>" method="POST" class="post-form">
+  <label>
+    タイトル
+    <input type="text" name="title" maxlength="100" value="<%= post.title %>">
+  </label>
+  <label>
+    本文
+    <textarea name="body" rows="8"><%= post.body %></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" class="button"><%= isEdit ? '更新する' : '投稿する' %></button>
+    <a href="<%= isEdit ? '/posts/' + post.id : '/posts' %>" class="link">キャンセル</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

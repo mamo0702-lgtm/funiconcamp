@@ -1,0 +1,27 @@
+<%#
+  View: 投稿一覧
+  Controller（postsController.index）から受け取った posts を並べて表示します。
+  値を埋め込むタグは、HTMLとして危ない文字を自動でエスケープしてくれます。
+%>
+<%- include('../partials/header') %>
+
+<h1>投稿一覧</h1>
+
+<% if (posts.length === 0) { %>
+  <p class="empty">まだ投稿がありません。右上のボタンから投稿してみましょう。</p>
+<% } %>
+
+<ul class="post-list">
+  <% posts.forEach(function (post) { %>
+    <li class="post-card">
+      <a href="/posts/<%= post.id %>" class="post-card-title"><%= post.title %></a>
+      <p class="post-card-body"><%= post.body.length > 60 ? post.body.slice(0, 60) + '…' : post.body %></p>
+      <div class="meta">
+        <span><%= new Date(post.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></span>
+        <span>💬 <%= post.commentCount %></span>
+      </div>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,53 @@
+# 講師用の動作確認（このテンプレートリポジトリでだけ動きます）
+# 1. app        : PostgreSQL を用意して npm test を実行
+# 2. codespaces : Codespaces と同じ devcontainer を組み立てて、その中で npm test を実行
+name: check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  app:
+    if: github.repository == 'motiO-O/fun-i-con-camp'
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: board
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U app -d board"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://app:app@localhost:5432/board
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:setup
+      - run: npm test
+
+  codespaces:
+    if: github.repository == 'motiO-O/fun-i-con-camp'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @devcontainers/cli
+      # Codespaces と同じ手順：コンテナ（app + db）を起動し、postCreateCommand（npm install と DB の準備）まで実行
+      - name: devcontainer を起動
+        run: devcontainer up --workspace-folder .
+        env:
+          BUILDX_BAKE_ENTITLEMENTS_FS: '0'   # 新しい docker compose のビルド権限確認を無効化（CI環境の都合）
+      - name: devcontainer の中で npm test を実行
+        run: devcontainer exec --workspace-folder . npm test
